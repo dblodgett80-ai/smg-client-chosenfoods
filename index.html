@@ -717,8 +717,9 @@
   }
 
   // Productions propped in the last 90 days go first (newest first) and are highlighted.
-  const RECENT_DAYS = 90;
-  const cutoff = Date.now() - RECENT_DAYS * 864e5;
+  // "Recently Propped" = product sent within the past two months
+  const RECENT_MONTHS = 2;
+  const cutoff = (d => (d.setMonth(d.getMonth() - RECENT_MONTHS), d.setHours(0, 0, 0, 0)))(new Date());
   const isRecent = s => s.propDate && Date.parse(s.propDate + 'T00:00:00') >= cutoff;
   const all = shows.filter(s => s.status === 'sent');
   const recent = all.filter(isRecent).sort((x, y) => y.propDate.localeCompare(x.propDate));
